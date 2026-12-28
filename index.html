@@ -8,6 +8,11 @@
   html, body { margin: 0; height: 100%; background: #223018; }
   body { display: flex; align-items: center; justify-content: center; }
   canvas { width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; touch-action: manipulation; user-select: none; font-family: system-ui, sans-serif; }
+  /* Telefon dipegang menegak: pusingkan game jadi landscape */
+  @media (orientation: portrait) and (pointer: coarse) {
+    html, body { overflow: hidden; }
+    canvas { flex: none; width: min(100vh, 177.78vw); width: min(100dvh, 177.78dvw); transform: rotate(90deg); }
+  }
 </style>
 </head>
 <body>
@@ -2401,7 +2406,9 @@ function draw() {
 c.addEventListener('pointerdown', e => {
   const r = c.getBoundingClientRect();
   if (!AC) AC = new AudioContext();
-  klik((e.clientX - r.left) * 960 / r.width, (e.clientY - r.top) * 540 / r.height);
+  if (getComputedStyle(c).transform !== 'none')   // diputar 90° (telefon menegak): paksi bertukar
+    klik((e.clientY - r.top) * 960 / r.height, (r.right - e.clientX) * 540 / r.width);
+  else klik((e.clientX - r.left) * 960 / r.width, (e.clientY - r.top) * 540 / r.height);
 });
 
 let last = performance.now();
