@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geng Bendang</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#223018"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   html, body { margin: 0; height: 100%; background: #223018; }
   body { display: flex; align-items: center; justify-content: center; }
@@ -13,9 +15,18 @@
     html, body { overflow: hidden; }
     canvas { flex: none; width: min(100vh, 177.78vw); width: min(100dvh, 177.78dvw); transform: rotate(90deg); }
   }
+  #splash { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; background: #111827; cursor: pointer; text-align: center; padding: 12px; font-family: system-ui, sans-serif; }
+  #splash .pub { width: min(16vh, 96px); }
+  #splash .game { width: min(80vw, 48vh, 420px); border-radius: 19%; }
+  #splash b { letter-spacing: 3px; font-size: 13px; color: #f4f1e8; }
+  #splash span { color: #ffcf3f; font-weight: 700; animation: denyut 1.2s ease-in-out infinite; }
+  #splash button { font: 700 15px system-ui, sans-serif; padding: 9px 18px; border: 3px solid #000; border-radius: 12px; background: #ffcf3f; color: #222; }
+  [hidden] { display: none !important; }
+  @keyframes denyut { 50% { opacity: .35; } }
 </style>
 </head>
 <body>
+<div id="splash" role="button" tabindex="0"><svg class="pub" role="img" aria-label="Boatism Games" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#111827"/><path d="M256 58 168 262h88z" fill="#cfcabb"/><path d="M256 58 344 262h-88z" fill="#f4f1e8"/><path d="M256 58V34l52 18-52 20" fill="#ff6b4a" stroke="#ff6b4a" stroke-width="8" stroke-linejoin="round"/><path d="M52 262h408L386 382H126z" fill="#f4f1e8"/><path d="M52 262 256 296l204-34z" fill="#d9d4c4"/><path d="M155 302h24v20h20v24h-20v20h-24v-20h-20v-24h20z" fill="#111827"/><circle cx="330" cy="346" r="18" fill="#4fe3ff"/><circle cx="366" cy="318" r="18" fill="#ff6b4a"/><path d="M60 430q33-30 65 0t65 0 66 0 65 0 65 0 66 0" fill="none" stroke="#ff6b4a" stroke-width="22" stroke-linecap="round"/></svg><b>BOATISM GAMES</b><img class="game" src="ikon-512.png" alt="Geng Bendang"><span>Tekan untuk mula</span><button id="pasang" hidden>📲 Pasang di telefon</button></div>
 <canvas id="c" width="960" height="540">Geng Bendang perlukan pelayar yang menyokong canvas.</canvas>
 <script>
 'use strict';
@@ -2420,6 +2431,21 @@ function frame(now) {
 }
 mula(maju, 'peta'); saiz();
 requestAnimationFrame(frame);
+</script>
+<script>
+// title screen + butang pasang (ikut Kena Getah)
+(() => {
+  const s = document.getElementById('splash'), b = document.getElementById('pasang');
+  s.onclick = () => s.hidden = true;
+  s.onkeydown = e => { if (e.target === s && (e.key === 'Enter' || e.key === ' ')) s.hidden = true; };
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+  let tanya = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); tanya = e; b.hidden = false; });
+  addEventListener('appinstalled', () => b.hidden = true);
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent); if (ios) b.hidden = false;
+  b.onclick = e => { e.stopPropagation(); if (tanya) { tanya.prompt(); tanya = null; b.hidden = true; } else if (ios) b.textContent = 'Safari: Share → Add to Home Screen'; };
+})();
 </script>
 </body>
 </html>
