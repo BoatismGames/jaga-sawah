@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jaga Sawah</title>
+<title>Geng Bendang</title>
 <style>
   html, body { margin: 0; height: 100%; background: #223018; }
   body { display: flex; align-items: center; justify-content: center; }
@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<canvas id="c" width="960" height="540">Jaga Sawah perlukan pelayar yang menyokong canvas.</canvas>
+<canvas id="c" width="960" height="540">Geng Bendang perlukan pelayar yang menyokong canvas.</canvas>
 <script>
 'use strict';
 const c = document.getElementById('c');
@@ -2299,7 +2299,7 @@ function lukisCerita() {
 function lukisPeta() {
   const A = ALAM[halaman], T = tahapAlam(halaman), buka = T[0] <= maju;
   lapis('penuh', 'peta' + halaman, LEBAR, TINGGI, q => {
-    SENI.pemandangan(q, A.kunci); SENI.papan(g, 270, 8, 420, 64, PAL.KAYU, 14); tulis('JAGA SAWAH', 480, 56, 43, '#ffd84d');
+    SENI.pemandangan(q, A.kunci); SENI.papan(g, 270, 8, 420, 64, PAL.KAYU, 14); tulis('GENG BENDANG', 480, 56, 43, '#ffd84d');
     SENI.papan(g, 300, 82, 360, 42, PAL.KAYU, 10); tulis('Dunia ' + (halaman + 1) + ': ' + A.nama, 480, 112, 25, A.warna);
   });
   lapis('atas', ['peta', halaman, maju, selesai].join(), LEBAR, TINGGI, q => {
